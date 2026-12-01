@@ -26,9 +26,13 @@ is-it-maintained-open-issues = { repository = "tikv/jemallocator" }
 maintenance = { status = "actively-developed" }
 
 [dependencies]
-tikv-jemalloc-sys = { path = "../jemalloc-sys", version = "0.6.1" }
+# Busbar: version-only, so a git source of this crate links the crates.io tikv-jemalloc-sys that
+# tikv-jemallocator links (one `links = "jemalloc"` package per graph).
+tikv-jemalloc-sys = { version = "0.6.1" }
 libc = { version = "0.2", default-features = false }
-paste = "1"
+# Busbar: the maintained drop-in successor of the unmaintained paste (RUSTSEC-2024-0436),
+# under the name the macros already use (`paste::paste!`). Upstream removed paste in tikv/jemallocator#189.
+paste = { package = "pastey", version = "=0.2.3" }
 
 [dev-dependencies]
 tikv-jemallocator = { path = "../jemallocator", version = "0.6.1" }
